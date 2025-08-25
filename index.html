@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Delight - Order Now</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>☕ Cafe Delight</h1>
+    <p>Authentic Indian Flavors • Modern Vibes</p>
+  </header>
+
+  <main>
+    <section class="menu">
+      <h2>Our Special Menu</h2>
+      <div class="items">
+        <div class="card">
+          <img src="images/tea.jpg" alt="Masala Chai">
+          <h3>Masala Chai</h3>
+          <p>₹40</p>
+        </div>
+        <div class="card">
+          <img src="images/coffee.jpg" alt="Cold Coffee">
+          <h3>Cold Coffee</h3>
+          <p>₹80</p>
+        </div>
+        <div class="card">
+          <img src="images/samosa.jpg" alt="Samosa">
+          <h3>Samosa</h3>
+          <p>₹30</p>
+        </div>
+        <div class="card">
+          <img src="images/roll.jpg" alt="Paneer Roll">
+          <h3>Paneer Roll</h3>
+          <p>₹120</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-form">
+      <h2>Place Your Order</h2>
+      <form id="orderForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        
+        <select id="item" required>
+          <option value="">Select Item</option>
+          <option value="Masala Chai">Masala Chai - ₹40</option>
+          <option value="Cold Coffee">Cold Coffee - ₹80</option>
+          <option value="Samosa">Samosa - ₹30</option>
+          <option value="Paneer Roll">Paneer Roll - ₹120</option>
+        </select>
+
+        <div class="payment-method">
+          <label><input type="radio" name="payment" value="UPI" required> UPI Payment</label>
+          <label><input type="radio" name="payment" value="COD"> Cash on Delivery</label>
+        </div>
+
+        <button type="submit">Place Order</button>
+      </form>
+    </section>
+
+    <section id="upiSection" style="display:none;">
+      <h3>Scan & Pay</h3>
+      <canvas id="upiQR"></canvas>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Cafe Delight. Crafted with ❤️ in India.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

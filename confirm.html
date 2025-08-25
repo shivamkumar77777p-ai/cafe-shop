@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="confirm-body">
+  <div class="confirm-box">
+    <h1>🎉 Order Successful!</h1>
+    <p>Thank you <span id="custName"></span> for ordering <span id="custItem"></span>.</p>
+    <p><b>Payment:</b> <span id="custPayment"></span></p>
+    <p><b>Total:</b> ₹<span id="custPrice"></span></p>
+    <a href="track.html" class="back-btn">🚚 Track Order</a>
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+  </div>
+
+  <script>
+    const order = JSON.parse(localStorage.getItem("orderConfirm"));
+    if(order){
+      document.getElementById("custName").innerText = order.name;
+      document.getElementById("custItem").innerText = order.item;
+      document.getElementById("custPayment").innerText = order.paymentMethod;
+      document.getElementById("custPrice").innerText = order.price;
+    }
+  </script>
+</body>
+</html>

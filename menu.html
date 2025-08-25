@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">☕ Royal Indian Cafe</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Menu Section -->
+  <section class="menu" id="menu">
+    <h2>Our Signature Menu</h2>
+    <div class="menu-grid">
+      
+      <!-- Items -->
+      <div class="menu-card">
+        <img src="images/masala-chai.jpg" alt="Masala Chai">
+        <h3>Masala Chai</h3>
+        <p>Classic Indian spiced tea.</p>
+        <span>₹40</span>
+        <button onclick="placeOrder('Masala Chai', 40)">Order Now</button>
+      </div>
+
+      <div class="menu-card">
+        <img src="images/samosa.jpg" alt="Samosa">
+        <h3>Samosa</h3>
+        <p>Crispy pastry with potato filling.</p>
+        <span>₹30</span>
+        <button onclick="placeOrder('Samosa', 30)">Order Now</button>
+      </div>
+
+      <div class="menu-card">
+        <img src="images/jalebi.jpg" alt="Jalebi">
+        <h3>Jalebi</h3>
+        <p>Sweet crispy delight in syrup.</p>
+        <span>₹60</span>
+        <button onclick="placeOrder('Jalebi', 60)">Order Now</button>
+      </div>
+
+      <div class="menu-card">
+        <img src="images/cold-coffee.jpg" alt="Cold Coffee">
+        <h3>Cold Coffee</h3>
+        <p>Refreshing blend with cream.</p>
+        <span>₹120</span>
+        <button onclick="placeOrder('Cold Coffee', 120)">Order Now</button>
+      </div>
+
+      <div class="menu-card">
+        <img src="images/biryani.jpg" alt="Biryani">
+        <h3>Hyderabadi Biryani</h3>
+        <p>Aromatic rice with spices.</p>
+        <span>₹180</span>
+        <button onclick="placeOrder('Hyderabadi Biryani', 180)">Order Now</button>
+      </div>
+
+      <div class="menu-card">
+        <img src="images/rasmalai.jpg" alt="Rasmalai">
+        <h3>Rasmalai</h3>
+        <p>Soft paneer balls in sweet milk.</p>
+        <span>₹90</span>
+        <button onclick="placeOrder('Rasmalai', 90)">Order Now</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Royal Indian Cafe | Designed with ✨</p>
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>

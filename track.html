@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Order - Cafe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="track-body">
+  <div class="track-box">
+    <h1>📦 Track Your Order</h1>
+    <p>Hi <span id="trackName"></span>, your order of <b><span id="trackItem"></span></b> is on the way.</p>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+      <div class="steps">
+        <span id="step1">Placed</span>
+        <span id="step2">Preparing</span>
+        <span id="step3">Out for Delivery</span>
+        <span id="step4">Delivered</span>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-btn">← Back to Menu</a>
+  </div>
+
+  <script>
+  // Load order details
+  const order = JSON.parse(localStorage.getItem("orderConfirm"));
+  if(order){
+    document.getElementById("trackName").innerText = order.name;
+    document.getElementById("trackItem").innerText = order.item;
+  }
+
+  // Track status from localStorage (updated by admin)
+  function checkStatus(){
+    const status = localStorage.getItem("orderStatus");
+    const steps = ["step1", "step2", "step3", "step4"];
+    
+    steps.forEach((s, i) => {
+      const el = document.getElementById(s);
+      if(el){
+        if(i <= steps.indexOf("step" + (steps.findIndex(st => st.toLowerCase().includes(status.toLowerCase()))+1))){
+          el.classList.add("active-step");
+        } else {
+          el.classList.remove("active-step");
+        }
+      }
+    });
+  }
+
+  setInterval(checkStatus, 1000); // keep checking every 1s
+</script>
+
+</body>
+</html>

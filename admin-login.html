@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Admin Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+  <div class="login-box">
+    <h1>☕ Cafe Admin Login</h1>
+    <input type="text" id="username" placeholder="Enter Username">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="loginAdmin()">Login</button>
+    <p id="loginMsg" style="color:red; font-weight:bold;"></p>
+  </div>
+
+  <script>
+    function loginAdmin(){
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      // 🔑 Change your credentials here
+      if(user === "admin" && pass === "1234"){
+        localStorage.setItem("isAdmin", "true");
+        window.location.href = "admin.html";
+      } else {
+        document.getElementById("loginMsg").innerText = "Invalid credentials!";
+      }
+    }
+  </script>
+</body>
+</html>

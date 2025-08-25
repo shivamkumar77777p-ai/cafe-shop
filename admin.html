@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-box">
+    <h1>☕ Cafe Admin Panel</h1>
+    <p>Update order status here</p>
+
+    <div id="orderDetails">
+      <p><b>Customer:</b> <span id="adminName">-</span></p>
+      <p><b>Item:</b> <span id="adminItem">-</span></p>
+    </div>
+
+    <label for="statusSelect">Update Status:</label>
+    <select id="statusSelect">
+      <option value="Placed">✅ Placed</option>
+      <option value="Preparing">⏳ Preparing</option>
+      <option value="Out for Delivery">🚚 Out for Delivery</option>
+      <option value="Delivered">🎉 Delivered</option>
+    </select>
+
+    <button onclick="updateStatus()">Update</button>
+    <p id="updateMsg" style="color:green; font-weight:bold;"></p>
+
+    <a href="track.html" class="back-btn">🔍 Go to Tracking</a>
+  </div>
+<script>
+  // Protect admin page
+  if(localStorage.getItem("isAdmin") !== "true"){
+    alert("Unauthorized Access! Please login.");
+    window.location.href = "admin-login.html";
+  }
+</script>
+
+  <script>
+    // Show order details
+    const order = JSON.parse(localStorage.getItem("orderConfirm"));
+    if(order){
+      document.getElementById("adminName").innerText = order.name;
+      document.getElementById("adminItem").innerText = order.item;
+    }
+
+    // Update order status
+    function updateStatus(){
+      const newStatus = document.getElementById("statusSelect").value;
+      localStorage.setItem("orderStatus", newStatus);
+      document.getElementById("updateMsg").innerText = "Order status updated: " + newStatus;
+    }
+  </script>
+</body>
+</html>
